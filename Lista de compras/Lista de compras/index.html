@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de compras 2.0</title>
+    <link rel="icon" type="image/png" href="./portfolio.png" />
+    <link rel="stylesheet" href="front.css">
+
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <h1>Lista de compras 2.0</h1>
+    <div class="cabeca">
+    <div class="cabecalho-container">
+        <div class="form-group">
+            <h3>Criar nova lista:</h3>
+            <input id="nomeLista" type="text" placeholder="Nome da lista...">
+            <button onclick="criarLista()">Criar</button>
+        </div>
+    </div>
+</div>
+    
+
+    <div id="conteudo"></div>
+
+    <script>
+        // Dados das listas
+        let listas = {
+            "Macarrão à Bolonhesa": ["macarrão", "carne moída", "queijo", "leite", "tomate"],
+            "Estrogonoff": ["peito de frango", "catchup", "champignom", "mostarda"]
+        };
+
+        let conteudo = document.getElementById("conteudo");
+
+        // Atualiza toda a tela
+        function atualizarTela() {
+            conteudo.innerHTML = "";
+
+            Object.keys(listas).forEach(nomeLista => {
+                criarBlocoLista(nomeLista, listas[nomeLista]);
+            });
+        }
+
+        // Cria cada bloco de lista na tela
+        function criarBlocoLista(titulo, itens) {
+            let bloco = document.createElement("div");
+            bloco.className = "lista";
+
+            let h2 = document.createElement("h2");
+            h2.textContent = titulo;
+            bloco.appendChild(h2);
+
+            // Lista de itens
+            let ul = document.createElement("ul");
+
+            itens.forEach((item, index) => {
+                let li = document.createElement("li");
+
+                li.innerHTML = `${item} 
+                    <button class="remover" onclick="removerItem('${titulo}', ${index})">x</button>`;
+
+                ul.appendChild(li);
+            });
+
+            bloco.appendChild(ul);
+
+            // Adicionar item
+            
+            let inputItem = document.createElement("input");
+            inputItem.placeholder = "Novo item...";
+            inputItem.id = "input-" + titulo;
+
+            let btnAddItem = document.createElement("button");
+            btnAddItem.textContent = "Adicionar item";
+            btnAddItem.onclick = function () {
+                adicionarItem(titulo);
+            };
+
+            bloco.appendChild(inputItem);
+            bloco.appendChild(btnAddItem);
+
+            // Remover lista inteira
+            let btnExcluirLista = document.createElement("button");
+            btnExcluirLista.className = "excluir-lista";
+            btnExcluirLista.textContent = "Excluir lista";
+            btnExcluirLista.onclick = function () {
+                removerLista(titulo);
+            };
+
+            bloco.appendChild(document.createElement("br"));
+            bloco.appendChild(btnExcluirLista);
+
+            conteudo.appendChild(bloco);
+        }
+
+        // Criar lista
+        function criarLista() {
+            let nome = document.getElementById("nomeLista").value.trim();
+
+            if (nome === "") {
+                alert("Digite o nome da lista!");
+                return;
+            }
+
+            if (listas[nome]) {
+                alert("Essa lista já existe!");
+                return;
+            }
+
+            listas[nome] = [];
+            document.getElementById("nomeLista").value = "";
+            atualizarTela();
+        }
+
+        // Adicionar item
+        function adicionarItem(nomeLista) {
+            let input = document.getElementById("input-" + nomeLista);
+            let item = input.value.trim();
+
+            if (item === "") {
+                alert("Digite um item!");
+                return;
+            }
+
+            listas[nomeLista].push(item);
+            input.value = "";
+            atualizarTela();
+        }
+
+        // Remover item específico
+        function removerItem(nomeLista, index) {
+            listas[nomeLista].splice(index, 1);
+            atualizarTela();
+        }
+
+        // Remover lista inteira
+        function removerLista(nomeLista) {
+            if (confirm(`Tem certeza que deseja excluir a lista "${nomeLista}"?`)) {
+                delete listas[nomeLista];
+                atualizarTela();
+            }
+        }
+
+        // Inicializa as listas
+        atualizarTela();
+    </script>
+
+</body>
+</html>

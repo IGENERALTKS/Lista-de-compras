@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url(./fundo.jpg);
+    max-width: 100% ;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+}
+
+h1, h3 {
+    width: 100%;
+    padding: 5px 0px;   
+    display:block;
+    text-align: center;
+}
+
+h1 {
+    background-color: #ffffff;
+    color: #d10000;
+}
+
+.cabecalho-container {
+    padding: 1px 1px;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    gap: 10px; 
+}
+.cabeca{
+    background-color: #d10000;
+    padding: 1px 1px;
+    margin: 0;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.cabecalho-container h3 {
+    color: white;
+    margin: 0;
+}
+
+
+h2{
+    text-align: center;    
+}
+.lista {
+    margin-left: 38%;
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #8de4ff;
+    border-width: 3px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    width: fit-content;
+}
+
+.lista h2 {
+    margin-top: 0;
+}
+
+.form-group {
+    display: flex;
+    margin-bottom: 2px;
+}
+
+.form-group input{
+    display: inline-block;
+    margin-left: 44%;
+    padding: 2px 12px;
+    margin-right: 0px;
+    cursor: pointer;
+}
+input{
+    padding: 8px;
+}
+ button {
+    margin-left: 1px;
+    padding: 8px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+button.remover {
+    margin-left: 88%;
+    margin-bottom: 10px;
+    background-color: #ff4b4b;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+ul{
+    margin-left: 10px;
+}
+button.remover:hover {
+    opacity: 0.8;
+}
+
+button.excluir-lista {
+    background-color: #d10000;
+    margin-left: 35%;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+button.excluir-lista:hover{
+    opacity: 0.8
+}
